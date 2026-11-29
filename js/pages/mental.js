@@ -23,7 +23,7 @@
     };
 
     return {
-      tab: 'hoje',
+      tab: 'mental',
       title: 'Atividades Mentais',
       back: true,
       html: `<div class="page">
@@ -34,8 +34,8 @@
         </div>
         ${act ? `<section class="card accent-left teal stack" aria-labelledby="today-t">
           <div class="row between wrap"><span class="t-small upper c-primary">Planejada para hoje</span>${VD.ui.statusBadge(planned.status, planned.status === 'done' ? { label: `Feita ${planned.doneAt || ''}` } : { label: `Às ${planned.time} • ${planned.status === 'snoozed' ? 'Adiada' : 'Pendente'}` })}</div>
-          <div class="emoji-strip" style="font-size:2.8rem;padding:1.1rem" aria-hidden="true">🍎 🍌 🍇 🍊 🌻 🌷</div>
-          <div><h2 class="t-h2" id="today-t">${act.title}: Cores do Dia</h2><p class="t-md muted mt-xs">Encontre os pares iguais para treinar a atenção e a lembrança recente.</p></div>
+          <div class="emoji-strip" style="font-size:2.8rem;padding:1.1rem" aria-hidden="true">${act.strip}</div>
+          <div><h2 class="t-h2" id="today-t">${esc(act.title)}</h2><p class="t-md muted mt-xs">${esc(act.desc)}</p></div>
           <button class="btn xl btn-accent" data-act="playActivity" data-id="${act.id}">${ic('play_circle', { fill: true, size: 2 })}<span>${planned.status === 'done' ? 'JOGAR DE NOVO' : 'COMEÇAR AGORA'}</span></button>
           <p class="t-md muted center row" style="justify-content:center;gap:.4rem">${ic('volunteer_activism', { cls: 'c-teal', size: 1.3 })}Pode fazer no seu tempo, sem pressa.</p>
         </section>` : ''}
@@ -98,7 +98,7 @@
           const b = ev.target.closest('.mem-card');
           if (!b || lock || b.classList.contains('up') || b.classList.contains('matched')) return;
           const i = +b.dataset.i;
-          b.classList.add('up'); b.innerHTML = cards[i]; b.setAttribute('aria-label', 'Carta ' + cards[i]);
+          b.classList.add('up'); b.innerHTML = cards[i]; b.setAttribute('aria-label', `Carta ${i + 1}: ${cards[i]}`);
           if (first === null) { first = i; return; }
           moves++; $('#m-moves', root).textContent = moves;
           const a = grid.children[first], c = b;
@@ -109,7 +109,7 @@
             if (pairs === 6) setTimeout(() => finishGame('memoria', Math.max(40, Math.round(100 - (moves - 6) * 6)), `Você achou todos os pares em ${moves} jogadas.`), 500);
           } else {
             lock = true;
-            setTimeout(() => { [a, c].forEach((x) => { x.classList.remove('up'); x.innerHTML = ic('help', { fill: true }); x.setAttribute('aria-label', 'Carta virada para baixo'); }); first = null; lock = false; }, 900);
+            setTimeout(() => { [a, c].forEach((x) => { x.classList.remove('up'); x.innerHTML = ic('help', { fill: true }); x.setAttribute('aria-label', `Carta ${+x.dataset.i + 1} virada para baixo`); }); first = null; lock = false; }, 900);
           }
         });
       },

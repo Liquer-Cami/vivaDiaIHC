@@ -93,7 +93,7 @@
       tab: 'agenda',
       title: 'Agenda',
       html: `<div style="padding:0 var(--margin); margin-bottom: 1rem;">
-        <button class="btn xl btn-accent" data-act="addReminder">${ic('add_circle', { size: 2 })}<span>Adicionar Novo Lembrete</span></button>
+        <button class="btn xl btn-accent" data-act="addReminder">${ic('add_circle', { size: 2 })}<span>Adicionar novo lembrete</span></button>
       </div>
       <div style="padding:0 var(--margin)">
           <div class="card sunk row between wrap" style="gap:1rem">
@@ -168,14 +168,14 @@
     const html = `
       <div class="row between"><h3 class="t-h2">Novo lembrete</h3><button class="iconbtn" data-close aria-label="Fechar">${ic('close')}</button></div>
       <form id="remForm" class="stack-lg" novalidate>
-        <div class="field"><label for="r-title">O que lembrar? <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="r-title" placeholder="Ex.: Beber água" autocomplete="off" /><span class="errmsg" id="r-err" role="alert" hidden>Escreva o que quer lembrar.</span></div>
+        <div class="field"><label for="r-title">O que lembrar? <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="r-title" placeholder="Ex.: Beber água" autocomplete="off" /><span class="errmsg" id="r-err" role="alert" hidden></span></div>
         <div class="field"><label for="r-date">Data do aviso <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="r-date" type="date" value="${sel < VD.today() ? VD.today() : sel}" min="${VD.today()}" required /><span class="errmsg" id="r-err-date" role="alert" hidden></span></div>
         <div class="field"><label for="r-time">Que horas? <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="r-time" type="time" value="${VD.nowTime()}" style="font-size:1.5rem;font-weight:700" /><span class="errmsg" id="r-err-time" role="alert" hidden></span></div>
-        <div class="field"><label>Tipo <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><div class="chips" id="r-cat">${catBtns.map(([id, icon, l]) => `<button type="button" class="chip${id === cat ? ' on' : ''}" data-cat="${id}">${ic(icon, { size: 1.3 })}${l}</button>`).join('')}</div></div>
+        <div class="field"><label>Tipo <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><div class="chips" id="r-cat" role="radiogroup" aria-label="Tipo do lembrete">${catBtns.map(([id, icon, l]) => `<button type="button" class="chip${id === cat ? ' on' : ''}" role="radio" aria-checked="${id === cat}" data-cat="${id}">${ic(icon, { size: 1.3 })}${l}</button>`).join('')}</div></div>
         <div class="note row start" id="r-med-notice" hidden role="status">${ic('info', { cls: 'c-accent' })}<span class="t-md">Este será um aviso somente para o dia selecionado. Para medicamentos diários, cadastre-os na tela de Medicamentos.</span></div>
         <div class="field" id="r-game-wrap" hidden><label for="r-game">Escolha o jogo</label><select class="input" id="r-game">${VD.ACTIVITIES.map((a) => `<option value="${a.id}">${esc(a.title)}</option>`).join('')}</select></div>
-        <div class="field"><label>Repetir? <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><div class="chips" id="r-rep">
-          <button type="button" class="chip on" data-rep="once" id="r-once">Só em ${VD.dayMonth(sel)}</button><button type="button" class="chip" data-rep="daily">Todos os dias</button></div></div>
+        <div class="field"><label>Repetir? <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><div class="chips" id="r-rep" role="radiogroup" aria-label="Repetir o lembrete">
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-rep="once" id="r-once">Só em ${VD.dayMonth(sel < VD.today() ? VD.today() : sel)}</button><button type="button" class="chip" role="radio" aria-checked="false" data-rep="daily">Todos os dias</button></div></div>
         <div class="field"><label for="r-note">Observação <span class="muted" style="font-weight:400">(opcional)</span></label><input class="input" id="r-note" placeholder="Ex.: um copo cheio" /></div>
         <div class="stack"><button class="btn xl btn-primary" type="submit">${ic('check_circle', { fill: true, size: 2 })}<span>Salvar lembrete</span></button>
         <button type="button" class="btn btn-soft" data-close>${ic('close')}<span>Cancelar</span></button></div>
@@ -184,7 +184,7 @@
       onMount(ov, close) {
         const pick = (boxSel, attr, cb) => ov.querySelector(boxSel).addEventListener('click', (e) => {
           const b = e.target.closest(`[${attr}]`); if (!b) return;
-          ov.querySelectorAll(`${boxSel} .chip`).forEach((c) => c.classList.toggle('on', c === b));
+          ov.querySelectorAll(`${boxSel} .chip`).forEach((c) => { c.classList.toggle('on', c === b); c.setAttribute('aria-checked', String(c === b)); });
           cb(b.getAttribute(attr));
         });
         const gameWrap = ov.querySelector('#r-game-wrap');
@@ -195,8 +195,8 @@
           const isMed = cat === 'med';
           if (isMed) {
             repeat = 'once';
-            onceButton.classList.add('on');
-            dailyButton.classList.remove('on');
+            onceButton.classList.add('on'); onceButton.setAttribute('aria-checked', 'true');
+            dailyButton.classList.remove('on'); dailyButton.setAttribute('aria-checked', 'false');
           }
           onceButton.disabled = isMed;
           dailyButton.disabled = isMed;
@@ -218,11 +218,14 @@
           const time = ov.querySelector('#r-time').value;
           const showErr = (id, msg) => { const el = ov.querySelector('#' + id); el.hidden = !msg; if (msg) el.innerHTML = `${ic('error', { size: 1.2, fill: true })} ${esc(msg)}`; };
           const dateMsg = !date ? 'Escolha o dia do aviso.' : date < VD.today() ? 'Esse dia já passou. Escolha hoje ou um dia que vem.' : '';
-          ov.querySelector('#r-err').hidden = !!title;
-          ov.querySelector('#r-title').classList.toggle('bad', !title);
+          // evita criar um lembrete que já nasce "atrasado"
+          const timeMsg = !time ? 'Escolha a hora do aviso.' : (!dateMsg && repeat === 'once' && date === VD.today() && VD.toMin(time) < VD.toMin(VD.nowTime())) ? `Esse horário já passou hoje (agora são ${VD.nowTime()}). Escolha um horário mais tarde ou outro dia.` : '';
+          const mark = (id, bad) => { const i = ov.querySelector('#' + id); i.classList.toggle('bad', bad); i.setAttribute('aria-invalid', String(bad)); };
+          showErr('r-err', title ? '' : 'Escreva o que quer lembrar.');
           showErr('r-err-date', dateMsg);
-          showErr('r-err-time', time ? '' : 'Escolha a hora do aviso.');
-          if (!title || dateMsg || !time) {
+          showErr('r-err-time', timeMsg);
+          mark('r-title', !title); mark('r-date', !!dateMsg); mark('r-time', !!timeMsg);
+          if (!title || dateMsg || timeMsg) {
             ov.querySelector(!title ? '#r-title' : dateMsg ? '#r-date' : '#r-time').focus();
             return;
           }

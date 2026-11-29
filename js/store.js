@@ -161,6 +161,10 @@
       state.status[key] = { ...prev, reconfirmed: (prev.reconfirmed || 0) + 1 };
       commit();
     },
+    unreconfirm(key) {
+      const prev = state.status[key];
+      if (prev && prev.reconfirmed) { state.status[key] = { ...prev, reconfirmed: prev.reconfirmed - 1 }; commit(); }
+    },
     addTemplate(t) { state.templates.push({ id: 't' + Date.now() + Math.floor(Math.random() * 99), custom: true, ...t }); commit(); },
     removeTemplate(id) {
       state.templates = state.templates.filter((t) => t.id !== id);
@@ -216,7 +220,7 @@
   };
 
   // Visitante só visualiza: qualquer escrita é bloqueada aqui (defesa extra além da interface)
-  ['complete', 'undo', 'snooze', 'reconfirm', 'addTemplate', 'removeTemplate', 'addMed', 'removeMed', 'logActivity', 'notifyFamily', 'reset', 'addExtraContact', 'removeExtraContact'].forEach((name) => {
+  ['complete', 'undo', 'snooze', 'reconfirm', 'unreconfirm', 'addTemplate', 'removeTemplate', 'addMed', 'removeMed', 'logActivity', 'notifyFamily', 'reset', 'addExtraContact', 'removeExtraContact'].forEach((name) => {
     const fn = S[name];
     S[name] = function (...args) {
       if (guest) { if (VD.auth) VD.auth.blocked(); return null; }

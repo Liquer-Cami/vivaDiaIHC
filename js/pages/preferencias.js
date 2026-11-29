@@ -6,6 +6,11 @@
   const cur = () => S.settings;
   const toggle = (key, label) => `<button class="switch" role="switch" aria-checked="${cur()[key]}" aria-label="${label}" data-act="toggle" data-key="${key}"><span class="knob">${ic(cur()[key] ? 'check' : 'close')}</span></button>`;
   // texto do estado ao lado de cada chave (não depende só de cor/ícone)
+  const STATE = {
+    bigAlert: ['Ligado: o aviso aparece em tela cheia', 'Desligado: aparece só um aviso pequeno'],
+    loudSound: ['Ligado: o som toca forte e repete', 'Desligado: sem som forte'],
+    notifyFamily: ['Ligado: seu familiar será avisado', 'Desligado: ninguém será avisado'],
+  };
   const FONT_LABELS = { standard: ['A', 'Padrão', '1.125rem'], large: ['A+', 'Grande', '1.375rem'], xlarge: ['A++', 'Extra', '1.625rem'] };
   const PREVIEW = { standard: '1.125rem', large: '1.375rem', xlarge: '1.625rem' };
 
@@ -68,7 +73,7 @@
 
   VD.pages.preferencias = () => {
     return {
-      title: 'Preferências',
+      title: 'Ajustes',
       back: true,
       html: `<div class="page" data-no-rerender id="prefs">
         <div class="stack-xs"><span class="pill-info" style="align-self:flex-start;color:var(--primary)">${ic('tune')}<span class="upper">Ajustes: avisos e letras</span></span>
@@ -297,18 +302,18 @@
         <div class="stack-xs">
           <label class="t-bold" for="ac-name">Nome completo <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label>
           <input class="input" id="ac-name" name="name" type="text" placeholder="Ex.: Ana Paula" autocomplete="name" autofocus required maxlength="60">
-          <span class="t-small c-accent" id="ac-name-err" style="display:none">Informe o nome da pessoa.</span>
+          <span class="errmsg" id="ac-name-err" role="alert" hidden></span>
         </div>
         <div class="stack-xs">
           <label class="t-bold" for="ac-phone">Número de telefone (com DDD) <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label>
           <input class="input" id="ac-phone" name="phone" type="tel" placeholder="Ex.: (11) 98765-4321" autocomplete="tel" required maxlength="20">
-          <span class="t-small c-accent" id="ac-phone-err" style="display:none">Informe o número de telefone com o DDD.</span>
+          <span class="errmsg" id="ac-phone-err" role="alert" hidden></span>
         </div>
         <div class="stack-xs">
           <label class="t-bold" for="ac-role">Papel desta pessoa <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label>
           <input class="input" id="ac-role" name="role" type="text" placeholder="Ex.: Filho, Médico, etc." autocomplete="off" required maxlength="60">
 
-          <span class="t-small c-accent" id="ac-role-err" style="display:none">Escolha quem esta pessoa é para você.</span>
+          <span class="errmsg" id="ac-role-err" role="alert" hidden></span>
         </div>
         <button type="submit" class="btn lg btn-primary">${ic('check')}<span>Salvar contato</span></button>
         <button type="button" class="btn btn-soft" data-close>${ic('close')}<span>Cancelar</span></button>
@@ -336,10 +341,20 @@
           const phone = phoneIn.value.trim();
           const role = roleIn.value.trim();
 
-          ov.querySelector('#ac-name-err').style.display = name ? 'none' : '';
-          ov.querySelector('#ac-phone-err').style.display = phone ? 'none' : '';
-          ov.querySelector('#ac-role-err').style.display = role ? 'none' : '';
-          if (!name || !phone || !role) return;
+          const digits = phone.replace(/\D/g, '');
+          const errs = {
+            name: name.length < 2 ? 'Escreva o nome da pessoa.' : '',
+            phone: !digits ? 'Escreva o telefone com o DDD.' : (digits.length < 10 ? 'O número parece incompleto. Exemplo: (11) 98765-4321' : ''),
+            role: !role ? 'Escreva quem esta pessoa é para você. Ex.: Filha' : '',
+          };
+          const inputs = { name: nameIn, phone: phoneIn, role: roleIn };
+          Object.entries(errs).forEach(([k, msg]) => {
+            const el = ov.querySelector(`#ac-${k}-err`);
+            el.hidden = !msg; el.innerHTML = msg ? `${ic('error', { size: 1.2, fill: true })} ${esc(msg)}` : '';
+            inputs[k].classList.toggle('bad', !!msg); inputs[k].setAttribute('aria-invalid', String(!!msg));
+          });
+          const first = Object.keys(errs).find((k) => errs[k]);
+          if (first) { inputs[first].focus(); return; }
 
           const result = S.addExtraContact({ name, phone, role });
           if (result === false) {

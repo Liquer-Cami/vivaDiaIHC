@@ -129,7 +129,7 @@
       <button class="btn lg btn-primary" data-close>${ic('check')}<span>Entendi</span></button>`);
   });
 
-  /* ---------------- Trocar senha (nome do perfil + senha antiga) ---------------- */
+  /* ---------------- Esqueci a senha (nome do perfil + e-mail da conta) ---------------- */
   VD.pages.recuperar = () => ({
     fullscreen: true, title: 'Trocar senha',
     html: `<main class="auth" data-no-rerender>
@@ -137,10 +137,10 @@
       ${brand('Vamos trocar a sua senha.')}
       <form id="recForm" class="card stack-lg" novalidate>
         <h2 class="t-h2">Trocar minha senha</h2>
-        <p class="t-md muted">Para sua segurança, confirme o <b>nome do seu perfil</b> e a <b>senha antiga</b>.</p>
+        <p class="t-md muted">Para sua segurança, confirme o <b>nome do seu perfil</b> e o <b>e-mail da sua conta</b>.</p>
         <div class="alert" id="alert" role="alert" hidden></div>
-        <div class="field"><label for="p-name">Nome do perfil <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="p-name" autocomplete="name" placeholder="Ex.: Helena Souza" /><span class="errmsg" id="e-p-name" role="alert" hidden></span></div>
-        ${pwField('p-old', 'Senha antiga <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span>', 'current-password')}
+        <div class="field"><label for="p-name">Nome do perfil <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="p-name" autocomplete="name" placeholder="Ex.: Helena Souza" aria-describedby="h-p-name" /><span class="t-small muted" id="h-p-name">É o nome que você escreveu ao criar a conta. Letras maiúsculas e acentos não importam.</span><span class="errmsg" id="e-p-name" role="alert" hidden></span></div>
+        <div class="field"><label for="p-email">E-mail da conta <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="p-email" type="email" inputmode="email" autocomplete="username" placeholder="exemplo@email.com" autocapitalize="none" /><span class="errmsg" id="e-p-email" role="alert" hidden></span></div>
         ${pwField('n-pass', 'Nova senha <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span>', 'new-password', strengthHTML)}
         ${pwField('n-pass2', 'Repita a nova senha <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span>', 'new-password')}
         <button class="btn xl btn-success" type="submit">${ic('lock_reset', { size: 1.75 })}<span>SALVAR NOVA SENHA</span></button>
@@ -149,18 +149,18 @@
       bindStrength(root, 'n-pass');
       $('#recForm', root).addEventListener('submit', (e) => {
         e.preventDefault(); banner(root, '');
-        const name = $('#p-name', root).value.trim(), old = $('#p-old', root).value, a = $('#n-pass', root).value, b = $('#n-pass2', root).value;
+        const name = $('#p-name', root).value.trim(), email = $('#p-email', root).value.trim(), a = $('#n-pass', root).value, b = $('#n-pass2', root).value;
         const errs = {
           'p-name': name.length < 2 ? 'Escreva o nome do seu perfil.' : '',
-          'p-old': !old ? 'Escreva sua senha antiga.' : '',
-          'n-pass': a.length < 6 ? 'A senha precisa de pelo menos 6 caracteres.' : (a === old ? 'A nova senha precisa ser diferente da antiga.' : ''),
+          'p-email': !email ? 'Escreva o e-mail da sua conta.' : !VD.auth.validEmail(email) ? 'Esse e-mail parece incompleto. Exemplo: nome@email.com' : '',
+          'n-pass': a.length < 6 ? 'A senha precisa de pelo menos 6 caracteres.' : '',
           'n-pass2': b !== a ? 'As senhas não são iguais.' : '',
         };
         Object.entries(errs).forEach(([k, v]) => err(root, k, v));
         const first = Object.keys(errs).find((k) => errs[k]);
         if (first) { $('#' + first, root).focus(); return; }
-        const r = VD.auth.changePassword(name, old, a);
-        if (!r.ok) { banner(root, r.error); $('#p-old', root).value = ''; $('#p-old', root).focus(); return; }
+        const r = VD.auth.changePassword(name, email, a);
+        if (!r.ok) { banner(root, r.error); $('#p-email', root).focus(); return; }
         VD.ui.toast('Senha alterada!', { kind: 'ok', sub: 'Agora é só entrar com a nova senha.' });
         VD.go('/entrar');
       });

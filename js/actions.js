@@ -40,7 +40,7 @@
     undo(key) { S.undo(key); VD.ui.toast('Desfeito', { icon: 'undo', sub: 'A atividade voltou para pendente.' }); },
     async reconfirm(key) {
       const ok = await VD.ui.confirmDialog({ title: 'Confirmação de segurança', text: 'Você já marcou este medicamento hoje. Marcar de novo?', sub: 'Essa proteção evita tomar dose dupla por engano.', yes: 'Sim, marcar de novo', no: 'Não, está certo', icon: 'shield' });
-      if (ok) { S.reconfirm(key); VD.ui.toast('Dose reconfirmada', { kind: 'ok' }); }
+      if (ok) { S.reconfirm(key); VD.ui.toast('Dose reconfirmada', { kind: 'ok', action: { label: 'Desfazer', onClick: () => { S.unreconfirm(key); VD.ui.toast('Desfeito', { icon: 'undo', sub: 'A dose extra não foi registrada.' }); } } }); }
     },
 
     /** Folha com detalhes de uma tarefa (para tarefas que não são medicamento) */
@@ -62,7 +62,7 @@
         <div class="stack">
           ${t.activityId && t.status !== 'done' ? `<button class="btn lg btn-accent" data-act="playActivity" data-id="${t.activityId}">${ic('play_circle', { fill: true })}<span>Começar agora</span></button>` : ''}
           ${t.status !== 'done' && isPastOrToday ? `<button class="btn lg btn-success" data-sheet-do="done">${ic('check_circle', { fill: true })}<span>Feito</span></button>
-             <button class="btn btn-outline" data-sheet-do="snooze">${ic('update')}<span>Adiar ${VD.SNOOZE_MIN} min</span></button>` : ''}
+             <button class="btn btn-outline" data-sheet-do="snooze">${ic('snooze')}<span>Adiar ${VD.SNOOZE_MIN} min</span></button>` : ''}
           ${t.status === 'done' ? `<button class="btn btn-soft" data-sheet-do="undo">${ic('undo')}<span>Desfazer (marcar como pendente)</span></button>` : ''}
           ${t.status !== 'done' && !isPastOrToday ? `<p class="t-md muted center">Você poderá marcar esta atividade no dia dela.</p>` : ''}
           ${t.status !== 'done' ? `<button class="btn btn-dangersoft" data-sheet-do="delete">${ic('delete')}<span>Remover este lembrete</span></button>` : ''}

@@ -35,7 +35,7 @@
           ${t.activityId && !isTest ? `<button class="btn xl btn-accent" data-act="playActivity" data-id="${esc(t.activityId)}">${ic('play_circle', { fill: true, size: 2 })}<span>JOGAR AGORA</span></button>` : ''}
           ${isTest ? `<button class="btn xl btn-primary" data-act="remCloseTest">${ic('arrow_back', { size: 2 })}<span>Voltar aos Ajustes</span></button>` : `
           <button class="btn xl btn-primary" style="min-height:4.5rem;font-size:1.75rem;letter-spacing:.04em" data-act="remDone" data-key="${t.key}">${ic('check_circle', { fill: true, size: 2.25 })}<span>${isMed ? 'JÁ TOMEI' : 'FEITO'}</span></button>
-          <button class="btn lg btn-soft" data-act="remSnooze" data-key="${t.key}">${ic('alarm', { fill: true, size: 1.9, cls: 'c-accent' })}<span>ADIAR ${VD.SNOOZE_MIN} min</span></button>
+          <button class="btn lg btn-soft" data-act="remSnooze" data-key="${t.key}">${ic('snooze', { size: 1.9, cls: 'c-accent' })}<span>ADIAR ${VD.SNOOZE_MIN} min</span></button>
           <button class="btn-link" style="align-self:center" data-act="remFamily" data-key="${t.key}">${ic('support_agent')}<span>Avisar meu familiar</span></button>
           <button class="btn-link" style="align-self:center;font-size:1rem" data-act="remClose">Voltar para o aplicativo</button>`}
         </div>

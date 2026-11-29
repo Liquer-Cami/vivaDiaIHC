@@ -9,7 +9,11 @@
   const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F5C63"/><circle cx="32" cy="34" r="11" fill="#FE843B"/><g stroke="#FAF8F3" stroke-width="4" stroke-linecap="round"><path d="M32 10v7M12 34h7M45 34h7M18 20l5 5M46 20l-5 5"/></g></svg>`;
 
   VD.go = (path) => { if (location.hash === '#' + path) render(); else location.hash = path; };
-  VD.back = () => {
+  /* Uma tela com formulário pode registrar VD.leaveGuard: () => Promise<boolean> (pergunta antes de descartar o que foi digitado) */
+  VD.leaveGuard = null;
+  VD.back = async () => {
+    if (VD.leaveGuard && !(await VD.leaveGuard())) return;
+    VD.leaveGuard = null;
     if (match().name === 'jogo') return VD.go('/mental');
     if (history.length > 1) history.back(); else VD.go('/hoje');
   };
@@ -32,7 +36,13 @@
   }
 
   /* ---------- casca ---------- */
-  function applyFont() { document.documentElement.dataset.font = S.settings.fontSize; }
+  function applyFont() {
+    document.documentElement.dataset.font = S.settings.fontSize;
+    // A- e A+ ficam apagados no limite, em todas as telas (inclusive entrada e aviso em tela cheia)
+    const fs = S.FONT_STEPS.indexOf(S.settings.fontSize);
+    $$('[data-act="fontMinus"]').forEach((b) => { b.disabled = fs === 0; });
+    $$('[data-act="fontPlus"]').forEach((b) => { b.disabled = fs === S.FONT_STEPS.length - 1; });
+  }
 
   function headerHTML(page) {
     const fs = S.FONT_STEPS.indexOf(S.settings.fontSize);
@@ -56,13 +66,15 @@
       ['hoje', 'wb_sunny', 'Hoje', ['hoje'], false],
       ['medicamentos', 'pill', 'Medicamentos', ['medicamentos', 'detalhe', 'novoRemedio'], false],
       ['agenda', 'calendar_month', 'Agenda', ['agenda'], false],
+      ['mental', 'psychology', 'Atividades Mentais', ['mental'], false],
       ['ajuda', 'support', 'Ajuda', ['ajuda'], false],
     ];
     const MED = ['medicamentos', 'detalhe', 'novoRemedio'];
     const links = items.map(([id, icon, label, names, deskOnly]) => {
       // desktop: destaca pela rota; celular: pela aba, mas as telas de medicamento acendem "Medicamentos"
       const here = desk ? names.includes(name) : (active === id && !MED.includes(name)) || (id === 'medicamentos' && MED.includes(name));
-      const text = id === 'medicamentos' ? `<span class="lbl-m">Medicamentos</span><span class="lbl-d">${label}</span>` : `<span>${label}</span>`;
+      const text = id === 'medicamentos' ? `<span class="lbl-m">Medicamentos</span><span class="lbl-d">${label}</span>`
+        : id === 'mental' ? `<span class="lbl-m">Mente</span><span class="lbl-d">${label}</span>` : `<span>${label}</span>`;
       return `<a href="#/${id}"${deskOnly ? ' class="desk-only"' : ''}${here ? ' aria-current="page"' : ''}>${ic(icon)}${text}</a>`;
     }).join('');
     return `<div class="nav-brand">${LOGO}<b>VivaDia</b></div><div class="nav-in">${links}</div>`;
@@ -79,6 +91,7 @@
     const ae = document.activeElement;
     const focusSig = sameRoute && ae && ae.closest && ae.closest('#view') && ae.dataset && ae.dataset.act ? { ...ae.dataset } : null;
     if (current && current.cleanup) { try { current.cleanup(); } catch (e) {} }
+    if (!sameRoute) VD.leaveGuard = null;
     const { name, params, path } = match();
     const page = VD.pages[name](...params) || {};
     current = { path, name, cleanup: page.cleanup };
@@ -92,9 +105,16 @@
     $('#app').classList.toggle('notab', !page.tab);
     if (!page.fullscreen) header.innerHTML = headerHTML(page) + (VD.auth.isGuest() ? `<div class="guest-bar" role="status"><span class="grow">${ic('visibility', { size: 1.4 })}Modo visitante: só visualização</span><button data-act="guestSignup">Criar conta</button></div>` : '');
     if (!page.fullscreen) nav.innerHTML = navHTML(page.tab, name);
+    // celular: se o item atual estiver escondido no menu que rola, traz ele para a vista
+    const navIn = nav.querySelector('.nav-in'), cur = nav.querySelector('[aria-current]');
+    if (navIn && cur && navIn.scrollWidth > navIn.clientWidth) {
+      const r = cur.offsetLeft + cur.offsetWidth - navIn.clientWidth;
+      if (r > navIn.scrollLeft) navIn.scrollLeft = r; else if (cur.offsetLeft < navIn.scrollLeft) navIn.scrollLeft = cur.offsetLeft;
+    }
     view.className = page.tab ? '' : 'no-nav';
     view.innerHTML = page.html;
     if (page.mount) page.mount(view);
+    applyFont();
     window.scrollTo(0, sameRoute ? scroll : 0);
     // foco: tela nova → título da tela (leitor de tela anuncia onde a pessoa está); mesma tela → volta ao botão que estava em foco
     if (!sameRoute) {

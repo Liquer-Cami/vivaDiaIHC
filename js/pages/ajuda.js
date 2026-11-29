@@ -40,8 +40,9 @@
       : `<section class="card flat stack-xs" style="padding:1rem 1.2rem;border-style:dashed">
           <div class="row" style="gap:.6rem">
             ${ic('group_add', { cls: 'c-teal', size: 1.5 })}
-            <p class="t-md muted"><b>Nenhum contato cadastrado.</b><br>Adicione contatos em <b>Preferências</b> para vê-los aqui.</p>
+            <p class="t-md muted"><b>Nenhum contato cadastrado.</b><br>Adicione contatos em <b>Ajustes</b> para vê-los aqui.</p>
           </div>
+          <button class="btn btn-softteal" data-act="prefs">${ic('settings')}<span>Ir para Ajustes</span></button>
         </section>`;
 
     return {
@@ -80,7 +81,7 @@
   VD.on('callLog', (el) => { tellFamily(`Ligou para ${el.dataset.name}`); });
   VD.on('askHelp', async () => {
     const cg = S.caregiver;
-    if (!cg) { VD.ui.toast('Adicione um contato em Preferências primeiro.', { icon: 'info' }); return; }
+    if (!cg) { VD.ui.toast('Adicione um contato primeiro', { icon: 'info', sub: 'Em Ajustes, toque em Adicionar contato.', action: { label: 'Ir para Ajustes', onClick: () => VD.go('/preferencias') } }); return; }
     const first = cg.name.split(' ')[0];
     const ok = await VD.ui.confirmDialog({ title: 'Pedir ajuda', text: `Avisar ${first} agora?`, sub: `${first} receberá uma mensagem dizendo que você precisa de apoio.`, yes: 'Sim, avisar', no: 'Não avisar', icon: 'notifications_active' });
     if (ok) { S.notifyFamily('Pedido de ajuda'); VD.ui.toast('Mensagem enviada!', { kind: 'ok', icon: 'mark_chat_read', sub: `${first} recebeu o seu pedido de ajuda.` }); }

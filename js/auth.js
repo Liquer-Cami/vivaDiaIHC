@@ -81,17 +81,17 @@
       failed = { n: 0, until: 0 };
     },
     emailExists(email) { return users().some((u) => u.email === norm(email)); },
-    /* Troca de senha confirmada pelo NOME DO PERFIL + SENHA ANTIGA (sem e-mail). */
-    changePassword(name, oldPassword, newPassword) {
+    /* "Esqueci a senha": troca confirmada pelo NOME DO PERFIL + E-MAIL DA CONTA. */
+    changePassword(name, email, newPassword) {
       const wait = Math.ceil((failed.until - Date.now()) / 1000);
       if (wait > 0) return { ok: false, error: `Muitas tentativas. Aguarde ${wait} segundos e tente de novo.` };
       const key = normName(name);
       const l = users();
-      const u = key ? l.find((x) => normName(x.name) === key && x.pass === hash(x.email, oldPassword)) : null;
+      const u = key ? l.find((x) => normName(x.name) === key && x.email === norm(email)) : null;
       if (!u) {
         failed.n++;
         if (failed.n >= 5) { failed = { n: 0, until: Date.now() + 30000 }; return { ok: false, error: 'Muitas tentativas. Aguarde 30 segundos e tente de novo.' }; }
-        return { ok: false, error: 'Nome do perfil ou senha antiga incorretos. Confira e tente de novo.' };
+        return { ok: false, error: 'Nome do perfil ou e-mail não conferem. Confira e tente de novo.' };
       }
       failed = { n: 0, until: 0 };
       u.pass = hash(u.email, newPassword); saveUsers(l);

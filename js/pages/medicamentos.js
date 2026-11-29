@@ -99,7 +99,7 @@
       : `<span class="badge pending">${ic('notifications_active')}<span>Pendente de confirmação</span></span>`;
 
     return {
-      title: 'Detalhes da Rotina',
+      title: 'Detalhes do medicamento',
       back: true,
       html: `<div class="page" style="padding-bottom:2.5rem">
         ${t.status === 'done' ? `<div class="card" style="background:var(--green);color:#fff;border-color:var(--green)"><div class="row">${ic('check_circle', { fill: true, size: 2.25 })}<div><div class="t-h3">Medicamento confirmado!</div><div class="t-md">Parabéns por cuidar da sua saúde hoje.</div></div></div></div>` : ''}
@@ -127,7 +127,7 @@
                <button class="btn btn-soft" data-act="detUndo" data-key="${t.key}">${ic('undo')}<span>Desfazer: ainda não tomei</span></button>`
             : isToday || t.date < VD.today()
               ? `<button class="btn xl btn-success" data-act="detDone" data-key="${t.key}">${ic('check_circle', { fill: true, size: 2 })}<span>JÁ TOMEI</span></button>
-                 <button class="btn lg btn-peach" data-act="detSnooze" data-key="${t.key}">${ic('alarm', { size: 1.75 })}<span>Adiar ${VD.SNOOZE_MIN} min</span></button>`
+                 <button class="btn lg btn-peach" data-act="detSnooze" data-key="${t.key}">${ic('snooze', { size: 1.75 })}<span>Adiar ${VD.SNOOZE_MIN} min</span></button>`
               : `<p class="t-md muted">Você poderá marcar este medicamento no dia dele.</p>`}
           ${cg ? `<a class="btn lg btn-soft" href="tel:${(cg.phone || '').replace(/\D/g, '')}">${ic('call', { cls: 'c-teal', size: 1.75 })}<span>Perguntar para Cuidador (${esc(cg.name.split(' ')[0])})</span></a>` : ''}
         </div>
@@ -137,7 +137,7 @@
           ${hist.length ? hist.map((h) => {
             const d = VD.parseIso(h.date);
             return `<div class="hist"><div><div class="t-bold">${VD.WEEKDAYS[d.getDay()]} (${VD.pad(d.getDate())}/${VD.pad(d.getMonth() + 1)})</div><div class="t-md muted">${h.done ? `Tomado às ${h.doneAt}` : 'Sem confirmação'}</div></div>
-              ${VD.ui.statusBadge(h.done ? 'done' : 'missed', { label: h.done ? 'Feita' : 'Não marcada' })}</div>`;
+              ${VD.ui.statusBadge(h.done ? 'done' : 'missed', { label: h.done ? 'Tomado' : 'Não marcado' })}</div>`;
           }).join('') : '<p class="t-md muted">Ainda não há histórico para este medicamento.</p>'}
         </div>
         <button class="btn btn-dangersoft" data-act="delMed" data-id="${m.id}">${ic('delete')}<span>Remover este medicamento</span></button>
@@ -161,7 +161,7 @@
     html: `<div class="page" data-no-rerender>
       <div class="stack-xs"><h1 class="t-h1">Adicionar Medicamento</h1><p class="t-md muted">Preencha com calma. Só o nome e um horário são obrigatórios.</p></div>
       <form id="medForm" class="stack-lg" novalidate>
-        <div class="field"><label for="f-name">Nome do medicamento <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="f-name" placeholder="Ex.: Sinvastatina 20mg" autocomplete="off" /><span class="errmsg" id="e-name" role="alert" hidden>Escreva o nome do medicamento.</span></div>
+        <div class="field"><label for="f-name">Nome do medicamento <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><input class="input" id="f-name" placeholder="Ex.: Sinvastatina 20mg" autocomplete="off" /><span class="errmsg" id="e-name" role="alert" hidden>${ic('error', { size: 1.2, fill: true })} Escreva o nome do medicamento.</span></div>
         <div class="field"><label for="f-dose">Quanto tomar <span class="muted" style="font-weight:400">(opcional)</span></label><input class="input" id="f-dose" value="1 comprimido" autocomplete="off" /></div>
         <div class="field"><label>Tipo <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label>
           <div class="chips" id="f-form" role="radiogroup">
@@ -169,7 +169,7 @@
           </div></div>
         <div class="field"><label>Horários <span style="color:var(--error-text); font-weight:400">(Obrigatório)</span></label><div class="stack" id="times"></div>
           <button type="button" class="btn btn-softteal" id="addTime">${ic('add_alarm')}<span>Adicionar outro horário</span></button>
-          <span class="errmsg" id="e-times" role="alert" hidden>Coloque pelo menos um horário.</span></div>
+          <span class="errmsg" id="e-times" role="alert" hidden>${ic('error', { size: 1.2, fill: true })} Coloque pelo menos um horário.</span></div>
         <div class="field"><label for="f-inst">Como tomar <span class="muted" style="font-weight:400">(opcional)</span></label><input class="input" id="f-inst" placeholder="Ex.: Tomar após o almoço, com água" /></div>
         <div class="field"><label for="f-stock">Quantos tem na caixa <span class="muted" style="font-weight:400">(opcional)</span></label><input class="input" id="f-stock" type="number" inputmode="numeric" min="0" value="30" /></div>
         <div class="stack"><button class="btn xl btn-primary" type="submit">${ic('check_circle', { fill: true, size: 2 })}<span>Salvar medicamento</span></button>
@@ -181,11 +181,20 @@
         const row = document.createElement('div');
         row.className = 'timerow';
         row.innerHTML = `<input class="input" type="time" value="${v}" aria-label="Horário" /><button type="button" class="iconbtn" aria-label="Remover este horário" title="Remover este horário">${ic('delete')}</button>`;
-        row.querySelector('button').addEventListener('click', () => { if (timesBox.children.length > 1) row.remove(); });
+        row.querySelector('button').addEventListener('click', () => {
+          if (timesBox.children.length > 1) { row.remove(); syncDel(); VD.ui.toast('Horário removido', { icon: 'delete', ms: 1800 }); }
+          else VD.ui.toast('É preciso ter pelo menos um horário', { icon: 'info', kind: 'warn', sub: 'Mude a hora deste em vez de apagar.' });
+        });
         timesBox.appendChild(row);
+        syncDel();
       };
+      // com um só horário, a lixeira fica apagada (mostra que não dá para remover o último)
+      const syncDel = () => { const rows = timesBox.querySelectorAll('.timerow'); rows.forEach((r) => { const b = r.querySelector('button'); b.setAttribute('aria-disabled', String(rows.length === 1)); b.style.opacity = rows.length === 1 ? '.4' : ''; }); };
       addTime();
-      $('#addTime', root).addEventListener('click', () => addTime('20:00'));
+      $('#addTime', root).addEventListener('click', () => { addTime('20:00'); const all = timesBox.querySelectorAll('input'); all[all.length - 1].focus(); });
+      // pergunta antes de sair se a pessoa já começou a preencher
+      const dirty = () => !!$('#f-name', root).value.trim() || !!$('#f-inst', root).value.trim() || timesBox.children.length > 1;
+      VD.leaveGuard = async () => !dirty() || VD.ui.confirmDialog({ title: 'Sair sem salvar?', text: 'O que você escreveu será perdido.', yes: 'Sim, sair sem salvar', no: 'Continuar preenchendo', icon: 'edit_off', danger: true });
       let form = 'Comprimido';
       $('#f-form', root).addEventListener('click', (e) => {
         const b = e.target.closest('[data-form]'); if (!b) return;
@@ -208,6 +217,7 @@
           if (!again) return;
         }
         S.addMed({ name, dose: $('#f-dose', root).value.trim() || '1 unidade', form: { Comprimido: 'Comprimido oral', 'Cápsula': 'Cápsula', Gotas: 'Gotas', 'Líquido': 'Líquido oral' }[form], instruction: $('#f-inst', root).value.trim(), stock: Math.max(0, parseInt($('#f-stock', root).value, 10) || 0), times: uniq });
+        VD.leaveGuard = null;
         VD.ui.toast('Medicamento salvo!', { kind: 'ok', sub: `${name} foi adicionado à sua rotina.` });
         VD.go('/medicamentos');
       });

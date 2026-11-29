@@ -29,7 +29,7 @@
           <p class="t-lg muted note">${esc(next.desc || '')}</p>
           <div class="grid2">
             <button class="btn lg btn-success" data-act="nextDone" data-key="${next.key}">${ic('check_circle', { fill: true })}<span>${next.medId ? 'JÁ TOMEI' : 'FEITO'}</span></button>
-            <button class="btn lg btn-outline" data-act="nextSnooze" data-key="${next.key}">${ic('update')}<span>ADIAR ${VD.SNOOZE_MIN} min</span></button>
+            <button class="btn lg btn-outline" data-act="nextSnooze" data-key="${next.key}">${ic('snooze')}<span>ADIAR ${VD.SNOOZE_MIN} min</span></button>
           </div>
           <button class="btn-link" style="align-self:center" data-act="openTask" data-key="${next.key}">Ver detalhes</button>
         </div>
@@ -64,7 +64,7 @@
       html: `
       <div class="page dash" style="padding-left:0;padding-right:0">
         <div class="stack d-prog" style="padding:0 var(--margin)">
-          <button class="btn xl btn-accent" data-act="quickAddReminder">${ic('add_circle', { size: 2 })}<span>Adicionar Novo lembrete</span></button>
+          <button class="btn xl btn-accent" data-act="quickAddReminder">${ic('add_circle', { size: 2 })}<span>Adicionar novo lembrete</span></button>
           <h1 class="t-h1">${VD.capital(title)}</h1>
           <div class="card flat">
             <div class="row between"><span class="t-bold">Progresso do Dia</span><span class="t-label c-teal">${done} de ${total} feitas</span></div>

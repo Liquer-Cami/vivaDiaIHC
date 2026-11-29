@@ -924,6 +924,11 @@ main.no-nav {
   color: #00531c;
 }
 
+.cat-mind {
+  background: var(--indigo-bg);
+  color: var(--indigo);
+}
+
 .cat-text-med {
   color: var(--teal);
 }
@@ -1727,6 +1732,22 @@ textarea.input {
 
 .toast .ms {
   font-size: 2rem;
+}
+
+/* Aviso com botão (ex.: Desfazer): no celular o texto fica inteiro e o botão vai para baixo */
+.toast {
+  flex-wrap: wrap;
+}
+
+.toast .grow {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+@media (max-width: 599px) {
+  .toast .toast-act {
+    flex-basis: 100%;
+  }
 }
 
 /* ---------- Lembrete em tela cheia ---------- */
@@ -2796,6 +2817,27 @@ h4,
   .nav a .lbl-m {
     font-size: .75rem;
     white-space: nowrap;
+  }
+
+  /* Celular: menu com 5 itens que rola para o lado.
+     Cabem 4 inteiros e o 5º aparece cortado, mostrando que dá para arrastar. */
+  .nav-in {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .nav-in::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    min-width: 21%;
+    padding-inline: .35rem;
+    scroll-snap-align: start;
   }
 }
 

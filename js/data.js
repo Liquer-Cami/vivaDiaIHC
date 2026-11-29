@@ -44,7 +44,9 @@ window.VD = window.VD || {};
     { icon: 'format_size', q: 'Como aumentar o tamanho da letra?', a: 'No topo direito de qualquer tela, toque no botão <b>A+</b> e as letras aumentam na hora. Também dá para escolher em <b>Ajustes</b>: toque no círculo com a sua inicial (e uma engrenagem) no topo, ou no botão <b>Ajustes</b> da tela Hoje.' },
     { icon: 'medication', q: 'Como avisar que já tomei meu medicamento?', a: 'Abra a aba <b>Medicamentos</b> no menu de baixo e toque no grande botão <b>JÁ TOMEI</b>. Se a opção estiver ligada em Ajustes, {cg} recebe a confirmação.' },
     { icon: 'add_circle', q: 'Como cadastrar um medicamento novo?', a: 'Na aba <b>Medicamentos</b>, toque em <b>Adicionar Medicamento</b>. Só o nome e um horário são obrigatórios. Os lembretes diários são criados sozinhos.' },
-    { icon: 'event', q: 'Como criar um lembrete (consulta, água, caminhada)?', a: 'Na aba <b>Agenda</b>, toque em <b>Adicionar Novo Lembrete</b>, escolha o dia, a hora e o tipo. Depois toque em <b>Salvar lembrete</b>.' },
+    { icon: 'event', q: 'Como criar um lembrete (consulta, água, caminhada)?', a: 'Na aba <b>Agenda</b>, toque em <b>Adicionar novo lembrete</b>, escolha o dia, a hora e o tipo. Depois toque em <b>Salvar lembrete</b>.' },
+    { icon: 'snooze', q: 'Não posso fazer agora. Posso deixar para depois?', a: 'Sim. Toque em <b>ADIAR 10 min</b> e o app avisa de novo daqui a 10 minutos. Se mudar de ideia, toque em <b>Desfazer</b> no aviso que aparece.' },
+    { icon: 'lock_reset', q: 'Esqueci minha senha. E agora?', a: 'Na tela de entrada, toque em <b>Esqueci / trocar minha senha</b>. Escreva o nome do seu perfil e o e-mail da conta, e crie uma senha nova.' },
     { icon: 'undo', q: 'Marquei sem querer. Como desfazer?', a: 'Logo depois de marcar, toque em <b>Desfazer</b> no aviso que aparece na tela. Se o aviso já sumiu, toque no item para abrir os detalhes e use o botão <b>Desfazer</b>.' },
     { icon: 'delete', q: 'Como remover um lembrete ou um medicamento?', a: 'Toque no item para abrir os detalhes e use o botão vermelho <b>Remover</b>. O app sempre pergunta antes de apagar.' },
     { icon: 'warning', q: 'Esqueci se tomei ou tenho dúvida na dose. O que faço?', a: 'Não tome outra dose por conta própria. Ligue para {cg} ou para o seu médico. Se estiver passando mal, ligue agora para o SAMU.', phone: { tel: '192', label: 'Ligar SAMU (192)' } },
@@ -53,7 +55,7 @@ window.VD = window.VD || {};
   /** Texto lido em voz alta na tela de Ajuda — usa os contatos reais cadastrados pelo usuário (via store) */
   VD.audioGuide = (cg, contacts) => {
     const base = `Você está na Central de Ajuda do VivaDia. Primeiro, há um botão para avisar ${cg} de que você precisa de ajuda. Logo abaixo está o botão vermelho grande para ligar direto para o SAMU, número 192.`;
-    if (!contacts || contacts.length === 0) return base + ' Você ainda não tem contatos de confiança cadastrados. Adicione-os em Preferências.';
+    if (!contacts || contacts.length === 0) return base + ' Você ainda não tem contatos de confiança cadastrados. Adicione-os em Ajustes, tocando no círculo com a sua inicial, no topo da tela.';
     return base + ` Depois estão os seus contatos de confiança: ${contacts.map((c) => `${c.name}, ${c.role}`).join('; ')}. Em cada um, toque em Ligar Agora para telefonar.`;
   };
 
