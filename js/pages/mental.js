@@ -1,4 +1,4 @@
-/* Telas: Atividades Mentais e jogos (memória, atenção, palavras, raciocínio) */
+/* Telas: Atividades Mentais e jogos (atenção, palavras, raciocínio) */
 (function (VD) {
   const { ic, esc, $ } = VD;
   const S = VD.store;
@@ -81,41 +81,7 @@
     <div class="stack-xs"><h1 class="t-h1">${title}</h1><p class="t-md muted">${sub}</p></div>${inner}
     <p class="t-md muted center">Sem pressa. Você pode sair a qualquer momento.</p></div>`;
 
-  /* ---------------- Jogo 1: memória ---------------- */
-  function memoria() {
-    return {
-      title: 'Jogo de memória', back: true,
-      html: shell('Jogo de memória', 'Toque nas cartas e encontre os pares iguais.', `
-        <div class="card flat row between"><span class="t-bold">Pares: <span id="m-pairs">0</span>/6</span><span class="t-bold">Jogadas: <span id="m-moves">0</span></span></div>
-        <div class="mem-grid" id="m-grid" role="group" aria-label="Cartas do jogo"></div>`),
-      mount(root) {
-        const cards = VD.shuffle([...VD.MEMORY_EMOJIS, ...VD.MEMORY_EMOJIS]);
-        const grid = $('#m-grid', root);
-        let first = null, lock = false, pairs = 0, moves = 0;
-        grid.innerHTML = cards.map((e, i) => `<button class="mem-card" data-i="${i}" aria-label="Carta ${i + 1} virada para baixo">${ic('local_florist', { fill: true })}</button>`).join('');
-        grid.addEventListener('click', (ev) => {
-          const b = ev.target.closest('.mem-card');
-          if (!b || lock || b.classList.contains('up') || b.classList.contains('matched')) return;
-          const i = +b.dataset.i;
-          b.classList.add('up'); b.innerHTML = cards[i]; b.setAttribute('aria-label', `Carta ${i + 1}: ${cards[i]}`);
-          if (first === null) { first = i; return; }
-          moves++; $('#m-moves', root).textContent = moves;
-          const a = grid.children[first], c = b;
-          if (cards[first] === cards[i]) {
-            a.classList.add('matched'); c.classList.add('matched'); pairs++; first = null;
-            $('#m-pairs', root).textContent = pairs;
-            VD.vibrate(30);
-            if (pairs === 6) setTimeout(() => finishGame('memoria', Math.max(40, Math.round(100 - (moves - 6) * 6)), `Você achou todos os pares em ${moves} jogadas.`), 500);
-          } else {
-            lock = true;
-            setTimeout(() => { [a, c].forEach((x) => { x.classList.remove('up'); x.innerHTML = ic('local_florist', { fill: true }); x.setAttribute('aria-label', `Carta ${+x.dataset.i + 1} virada para baixo`); }); first = null; lock = false; }, 900);
-          }
-        });
-      },
-    };
-  }
-
-  /* ---------------- Jogo 2: atenção (3 diferenças) ---------------- */
+  /* ---------------- Jogo 1: atenção (3 diferenças) ---------------- */
   function atencao() {
     return {
       title: 'Atenção e Foco', back: true,
@@ -164,7 +130,7 @@
     };
   }
 
-  /* ---------------- Jogo 3: caça-palavras ---------------- */
+  /* ---------------- Jogo 2: caça-palavras ---------------- */
   function palavras() {
     return {
       title: 'Palavras', back: true,
@@ -209,7 +175,7 @@
     };
   }
 
-  /* ---------------- Jogo 4: raciocínio ---------------- */
+  /* ---------------- Jogo 3: raciocínio ---------------- */
   function raciocinio() {
     return {
       title: 'Raciocínio', back: true,
@@ -240,6 +206,6 @@
     };
   }
 
-  const GAMES = { memoria, atencao, palavras, raciocinio };
-  VD.pages.jogo = (id) => (GAMES[id] || memoria)();
+  const GAMES = { atencao, palavras, raciocinio };
+  VD.pages.jogo = (id) => (GAMES[id] || atencao)();
 })(window.VD);

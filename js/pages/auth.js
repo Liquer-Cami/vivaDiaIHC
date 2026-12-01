@@ -51,9 +51,6 @@
         <a class="btn lg btn-outline" href="#/cadastro">${ic('person_add', { fill: true, size: 1.75 })}<span>Criar minha conta</span></a>
         <button class="btn lg btn-soft" data-act="guestLogin">${ic('visibility', { size: 1.75 })}<span>Entrar como visitante</span></button>
       </div>
-      <div class="card tint flat stack-xs auth-demo"><span class="t-small c-teal row" style="gap:.3rem">${ic('science', { size: 1.25 })}Conta de demonstração</span>
-        <p class="t-md"><b>${VD.auth.DEMO.email}</b><br/>Senha: <b>${VD.auth.DEMO.password}</b></p>
-        <button class="btn sm btn-softteal" type="button" data-act="fillDemo">${ic('auto_fix_high')}<span>Preencher para mim</span></button></div>
     </main>`,
     mount(root) {
       const form = $('#loginForm', root);

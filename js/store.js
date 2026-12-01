@@ -57,11 +57,13 @@
       if (raw) {
         const s = JSON.parse(raw);
         if (s && s.v === 1) {
-          // contas antigas sem o registro de exclusões: devolve a tarefa do jogo de memória
+          // contas antigas sem o registro de exclusões: devolve a tarefa do jogo do dia
           if (!(s.templates || []).some((t) => t.id === 't6') && !(s.deletedTemplates || []).includes('t6')) {
             const t6 = VD.templatesSeed(VD.today()).find((t) => t.id === 't6');
             if (t6) s.templates.push(t6);
           }
+          // o jogo de memória foi removido: lembretes antigos dele passam para Atenção e Foco
+          s.templates.forEach((t) => { if (t.activityId === 'memoria') { t.activityId = 'atencao'; if (/mem[oó]ria/i.test(t.title || '')) t.title = 'Atenção e Foco'; } });
           s.deletedTemplates = s.deletedTemplates || [];
           s.extraContacts = s.extraContacts || [];
           if (s.settings) {

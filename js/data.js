@@ -32,7 +32,7 @@ window.VD = window.VD || {};
     { id: 't3', time: '12:30', category: 'food', title: 'Almoço', desc: 'Arroz, feijão, frango grelhado e salada de legumes cozidos.' },
     { id: 't4', time: '14:00', category: 'med', medId: 'm2', title: 'Medicamento de pressão', desc: 'Tomar 1 comprimido com meio copo de água após o almoço.' },
     { id: 't5', time: '16:00', category: 'exercise', title: 'Caminhada guiada', desc: '20 minutos no jardim ou calçada plana, com tênis confortável.' },
-    { id: 't6', time: '17:00', category: 'mind', activityId: 'memoria', title: 'Jogo de memória', desc: 'Jogo de 5 minutos no aplicativo. Sem pressa!' },
+    { id: 't6', time: '17:00', category: 'mind', activityId: 'atencao', title: 'Atenção e Foco', desc: 'Jogo de 5 minutos no aplicativo. Sem pressa!' },
     { id: 't7', time: '19:00', category: 'med', medId: 'm3', title: 'Vitamina D', desc: 'Tomar 1 cápsula antes do jantar.' },
     { id: 't8', time: '19:30', category: 'food', title: 'Jantar leve', desc: 'Sopa de mandioquinha com legumes ou omelete simples.' },
     { id: 't9', time: '21:00', category: 'food', title: 'Chá calmante', desc: 'Infusão morna de camomila com melissa para dormir bem.' },
@@ -61,13 +61,11 @@ window.VD = window.VD || {};
 
   /* ---------- Atividades mentais ---------- */
   VD.ACTIVITIES = [
-    { id: 'memoria', title: 'Jogo de memória', cat: 'Memória', icon: 'playing_cards', desc: 'Guarde imagens e encontre os pares no seu ritmo, exercitando o foco.', cta: 'Jogar Memória', strip: '🍓 🥝 🫐', minutes: 5 },
     { id: 'atencao', title: 'Atenção e Foco', cat: 'Atenção', icon: 'center_focus_strong', desc: 'Ache as 3 diferenças entre os dois jardins.', cta: 'Explorar Atenção', strip: '🌸 🍀 🐞', minutes: 5 },
     { id: 'palavras', title: 'Palavras', cat: 'Palavras', icon: 'match_word', desc: 'Caça-palavras fácil com letras grandes e temas do dia a dia.', cta: 'Explorar Palavras', strip: 'C H Á', minutes: 5 },
     { id: 'raciocinio', title: 'Raciocínio', cat: 'Raciocínio', icon: 'emoji_objects', desc: 'Sequências lógicas e charadas divertidas do cotidiano.', cta: 'Explorar Raciocínio', strip: '3 · 6 · 9 · ?', minutes: 5 },
   ];
 
-  VD.MEMORY_EMOJIS = ['🍓', '🥝', '🫐', '🍑', '🌸', '🍀'];
   VD.ATTENTION_POOL = ['🌻', '🌷', '🌼', '🌳', '🦋', '🐝', '🍄', '🌿'];
   VD.WORDSEARCH = {
     size: 6,

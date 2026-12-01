@@ -699,16 +699,6 @@ main.no-nav {
   }
 }
 
-@keyframes flip {
-  from {
-    transform: rotateY(90deg);
-  }
-
-  to {
-    transform: none;
-  }
-}
-
 .nav {
   position: fixed;
   bottom: 0;
@@ -2009,10 +1999,6 @@ details.faq .answer {
     border-color: var(--teal);
   }
 
-  .mem-card:not(.up):not(.matched):hover {
-    filter: brightness(1.12);
-  }
-
   details.faq summary:hover {
     color: var(--teal);
   }
@@ -2707,8 +2693,7 @@ h4,
 .grid2>*,
 .area,
 .mental-cols>*,
-.seg>*,
-.mem-grid>* {
+.seg>* {
   min-width: 0;
 }
 
@@ -2722,10 +2707,6 @@ h4,
 }
 
 .seg {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.mem-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
