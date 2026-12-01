@@ -157,6 +157,56 @@
     } catch (e) { /* sem áudio disponível */ }
   }
 
+  /* ---------- Alarme (elemento <audio>) ---------- */
+  /* No celular o WebAudio falha com frequência: no iPhone ele fica "interrompido" depois
+     que a tela apaga e só volta com um toque, e respeita a chave de silencioso.
+     Um <audio> que já tocou uma vez durante um toque pode tocar depois sozinho,
+     então o alarme usa um <audio> com o som gerado aqui mesmo (WAV) e, se falhar, cai no WebAudio. */
+  function alarmWav() {
+    const rate = 22050, secs = 1.0, n = Math.floor(rate * secs);
+    const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, k = Math.floor(t / 0.34), local = t - k * 0.34;
+      let s = 0;
+      if (k < 3 && local < 0.3) {
+        const env = local < 0.02 ? local / 0.02 : Math.exp(-(local - 0.02) * 22);
+        s = Math.sin(2 * Math.PI * (k % 2 ? 880 : 1046) * t) * env * 0.9;
+      }
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true);
+    }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  let alarmEl = null, alarmReady = false;
+  try { alarmEl = new Audio(alarmWav()); alarmEl.preload = 'auto'; alarmEl.setAttribute('playsinline', ''); } catch (e) { alarmEl = null; }
+  function unlockAlarm() {
+    if (!alarmEl || alarmReady || !alarmEl.paused) return;
+    alarmEl.muted = true;
+    const p = alarmEl.play();
+    const done = () => { alarmEl.pause(); alarmEl.currentTime = 0; alarmEl.muted = false; };
+    if (p && p.then) p.then(() => { alarmReady = true; done(); }).catch(() => { alarmEl.muted = false; });
+    else { alarmReady = true; done(); }
+  }
+  ['touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, unlockAlarm, { capture: true, passive: true }));
+  const alarm = {
+    /** toca o alarme forte; loop=true repete até stop() */
+    play(loop = false) {
+      if (!alarmEl) return beep(3);
+      alarmEl.loop = loop; alarmEl.muted = false; alarmEl.currentTime = 0;
+      const p = alarmEl.play();
+      // bloqueado pelo navegador: tenta pelo WebAudio
+      if (p && p.catch) p.catch(() => { beep(3); if (loop) alarm._fallback = setInterval(() => beep(3), 1000); });
+    },
+    stop() {
+      clearInterval(alarm._fallback); alarm._fallback = null;
+      if (alarmEl) { alarmEl.pause(); alarmEl.loop = false; alarmEl.currentTime = 0; }
+    },
+  };
+
   /* ---------- Voz ---------- */
   const speech = {
     supported: 'speechSynthesis' in window,
@@ -172,5 +222,5 @@
     stop() { if (this.supported) window.speechSynthesis.cancel(); },
   };
 
-  VD.ui = { toast, openOverlay, confirmDialog, statusBadge, taskBadge, catChip, segments, beep, speech };
+  VD.ui = { toast, openOverlay, confirmDialog, statusBadge, taskBadge, catChip, segments, beep, alarm, speech };
 })(window.VD);

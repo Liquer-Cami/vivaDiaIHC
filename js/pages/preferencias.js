@@ -86,7 +86,7 @@
             <button class="btn btn-softteal" data-act="testReminder">${ic('visibility')}<span>Ver como é o aviso</span></button></div>
 
           <div class="card stack"><div class="row start pref-row"><div class="iconchip" style="background:var(--accent-soft);color:#3A2700">${ic('volume_up', { fill: true, size: 1.75 })}</div>
-            <div class="grow"><h3 class="t-h3">Som forte e repetido</h3><p class="t-md muted">Toca um som alto e claro que repete até você responder ou adiar.</p></div>${toggle('loudSound', 'Som forte e repetido')}</div>
+            <div class="grow"><h3 class="t-h3">Som forte e repetido</h3><p class="t-md muted">Toca um som alto e claro que repete até você responder ou adiar.</p><p class="t-small muted" style="margin-top:.25rem">No celular: deixe o volume de mídia alto e o VivaDia aberto na tela.</p></div>${toggle('loudSound', 'Som forte e repetido')}</div>
             <div class="row between"><span class="t-small c-green" id="lbl-loudSound"></span>
               <button class="btn sm btn-softteal" style="width:auto" data-act="testSound">${ic('play_circle')}<span>Ouvir teste</span></button></div></div>
 
@@ -239,7 +239,7 @@
     VD.render();
   });
 
-  VD.on('testSound', () => VD.ui.beep(4, cur().loudSound));
+  VD.on('testSound', () => { if (cur().loudSound) VD.ui.alarm.play(false); else VD.ui.beep(3, false); });
 
   VD.on('testReminder', () => {
     const next = S.nextTask(VD.today()) || S.dayTasks(VD.today())[0];

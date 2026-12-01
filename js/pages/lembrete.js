@@ -15,7 +15,6 @@
     const icon = VD.CATEGORIES[t.category].icon;
     const tip = isMed ? ((S.med(t.medId) || {}).instructions || [])[0] || 'Siga a orientação do seu médico' : t.category === 'exercise' ? 'Use tênis confortável' : t.category === 'food' ? 'Coma com calma' : 'Sem pressa';
     const tipIcon = isMed ? 'water_drop' : t.category === 'exercise' ? 'footprint' : 'favorite';
-    let timer = null;
 
     return {
       fullscreen: true,
@@ -41,10 +40,11 @@
         </div>
       </main>`,
       mount() {
-        if (S.settings.loudSound) { VD.ui.beep(3); if (!isTest) timer = setInterval(() => VD.ui.beep(3), 1000); }
+        if (S.settings.loudSound) VD.ui.alarm.play(!isTest);
+        else VD.ui.beep(3, false);
         VD.vibrate([300, 150, 300]);
       },
-      cleanup() { clearInterval(timer); },
+      cleanup() { VD.ui.alarm.stop(); },
     };
   };
 

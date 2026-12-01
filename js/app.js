@@ -137,24 +137,50 @@
   window.addEventListener('hashchange', () => { VD.ui.speech.stop(); render(); });
 
   /* ---------- vigia de lembretes: avisa quando chega a hora ---------- */
+  /* O celular congela a página com a tela apagada: o vigia não roda e nada toca.
+     Por isso, quando há lembrete perto (ou atrasado), a tela fica acesa (Wake Lock),
+     e ao voltar para o app o vigia roda na hora e ainda avisa o que atrasou até LATE_MIN. */
+  const LATE_MIN = 30, AWAKE_BEFORE_MIN = 30;
+  let wakeLock = null, wantAwake = false;
+  async function keepAwake(on) {
+    wantAwake = on;
+    try {
+      if (on && !wakeLock && navigator.wakeLock && !document.hidden) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { wakeLock = null; /* sem suporte ou sem permissão */ }
+  }
+  // alguns celulares só liberam o Wake Lock depois de um toque
+  document.addEventListener('click', () => { if (wantAwake && !wakeLock) keepAwake(true); }, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { watchReminders(); if (wantAwake) keepAwake(true); } });
+
+  // lembra entre recarregamentos da página quais avisos já foram dados
+  try { JSON.parse(VD.session.get('vd_alerted') || '[]').forEach((x) => alerted.add(x)); } catch (e) {}
+  const markAlerted = (id) => { alerted.add(id); VD.session.set('vd_alerted', JSON.stringify([...alerted].slice(-200))); };
+
   function watchReminders() {
     const td = VD.today(), now = VD.toMin(VD.nowTime());
-    if (!VD.auth.isUser() || match().name === 'lembrete') return;
-    S.dayTasks(td).forEach((t) => {
-      if (t.status === 'done' || t.category === 'consulta') return;
+    if (!VD.auth.isUser()) return keepAwake(false);
+    const pending = S.dayTasks(td).filter((t) => t.status !== 'done' && t.category !== 'consulta');
+    keepAwake(pending.some((t) => { const d = VD.toMin(t.time) - now; return d <= AWAKE_BEFORE_MIN && d >= -LATE_MIN; }));
+    if (match().name === 'lembrete') return;
+    for (const t of pending) {
       const diff = now - VD.toMin(t.time);
       const id = `${t.key}|${t.time}`;
-      if (diff >= 0 && diff <= 2 && !alerted.has(id)) {
-        alerted.add(id);
+      if (diff >= 0 && diff <= LATE_MIN && !alerted.has(id)) {
+        markAlerted(id);
         // não derruba o que a pessoa está fazendo (formulário aberto, jogo, janela de confirmação): avisa com mensagem e deixa abrir quando puder
         const busy = document.querySelector('.overlay') || ['novoRemedio', 'jogo'].includes(match().name);
         if (S.settings.bigAlert && !busy) VD.go(`/lembrete/${t.key}`);
         else {
           VD.ui.toast(`Hora de: ${t.title}`, { icon: 'notifications_active', kind: 'warn', ms: 9000, action: busy ? { label: 'Abrir aviso', onClick: () => VD.go(`/lembrete/${t.key}`) } : null });
-          if (S.settings.loudSound) VD.ui.beep(3);
+          if (S.settings.loudSound) VD.ui.alarm.play(false); else VD.ui.beep(3, false);
+          VD.vibrate([300, 150, 300]);
         }
+        return; // um aviso por vez: o próximo vem no ciclo seguinte, depois que este for fechado
       }
-    });
+    }
   }
 
   function boot() {
