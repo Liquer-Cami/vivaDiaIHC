@@ -7,7 +7,6 @@
   const S = VD.store;
   let failed = { n: 0, until: 0 };
 
-  const normName = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
   const norm = (e) => String(e || '').trim().toLowerCase();
   const hash = (email, pass) => { let h = 2166136261; const t = norm(email) + '|' + pass; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16) + ':' + t.length; };
   const read = (store, key) => { try { return JSON.parse(store.get(key)); } catch (e) { return null; } };
@@ -81,17 +80,16 @@
       failed = { n: 0, until: 0 };
     },
     emailExists(email) { return users().some((u) => u.email === norm(email)); },
-    /* "Esqueci a senha": troca confirmada pelo NOME DO PERFIL + E-MAIL DA CONTA. */
-    changePassword(name, email, newPassword) {
+    /* "Esqueci a senha": troca confirmada pelo E-MAIL DA CONTA. */
+    changePassword(email, newPassword) {
       const wait = Math.ceil((failed.until - Date.now()) / 1000);
       if (wait > 0) return { ok: false, error: `Muitas tentativas. Aguarde ${wait} segundos e tente de novo.` };
-      const key = normName(name);
       const l = users();
-      const u = key ? l.find((x) => normName(x.name) === key && x.email === norm(email)) : null;
+      const u = l.find((x) => x.email === norm(email));
       if (!u) {
         failed.n++;
         if (failed.n >= 5) { failed = { n: 0, until: Date.now() + 30000 }; return { ok: false, error: 'Muitas tentativas. Aguarde 30 segundos e tente de novo.' }; }
-        return { ok: false, error: 'Nome do perfil ou e-mail não conferem. Confira e tente de novo.' };
+        return { ok: false, error: 'Não encontramos uma conta com esse e-mail. Confira e tente de novo.' };
       }
       failed = { n: 0, until: 0 };
       u.pass = hash(u.email, newPassword); saveUsers(l);
