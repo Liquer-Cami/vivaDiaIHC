@@ -8,8 +8,8 @@
   VD.ui_agendaCalendarMonth = null;
   VD.ui_openReminderOnAgenda = false;
 
-  const FILTERS = [['all', 'checklist', 'Todos'], ['med', 'pill', 'Medicamentos'], ['food', 'restaurant', 'Alimentação'], ['exercise', 'directions_walk', 'Exercícios'], ['mind', 'psychology', 'Mente']];
-  const PERIODS = [['morning', 'Manhã', 'light_mode', 'var(--accent-soft)'], ['afternoon', 'Tarde', 'wb_twilight', 'var(--accent-container)'], ['night', 'Noite', 'dark_mode', 'var(--primary-fixed-dim, #90d1d9)']];
+  const FILTERS = [['all', 'select_all', 'Todos'], ['med', 'medication', 'Medicamentos'], ['food', 'nutrition', 'Alimentação'], ['exercise', 'nordic_walking', 'Exercícios'], ['mind', 'neurology', 'Mente']];
+  const PERIODS = [['morning', 'Manhã', 'light_mode', 'var(--accent-soft)'], ['afternoon', 'Tarde', 'wb_twilight', 'var(--accent-container)'], ['night', 'Noite', 'dark_mode', 'var(--primary-fixed-dim, #D7B4E3)']];
 
   VD.pages.agenda = () => {
     const td = VD.today();
@@ -85,7 +85,7 @@
     const sections = PERIODS.map(([id, label, icon, bg]) => {
       const list = shown.filter((t) => VD.period(t.time) === id);
       if (!list.length) return '';
-      return `<section class="stack"><div class="period"><div class="iconchip" style="background:${bg};color:var(--on-secondary-fixed,#341100)">${ic(icon)}</div><h2 class="t-h2">${label}</h2><span class="t-small muted" style="margin-left:auto">${list.length} atividade${list.length > 1 ? 's' : ''}</span></div>${list.map(card).join('')}</section>`;
+      return `<section class="stack"><div class="period"><div class="iconchip" style="background:${bg};color:var(--on-secondary-fixed,#3A2700)">${ic(icon)}</div><h2 class="t-h2">${label}</h2><span class="t-small muted" style="margin-left:auto">${list.length} atividade${list.length > 1 ? 's' : ''}</span></div>${list.map(card).join('')}</section>`;
     }).join('');
 
     const wd = VD.WEEKDAYS[selDate.getDay()];
@@ -164,7 +164,7 @@
   VD.on('addReminder', () => {
     const sel = VD.ui_agendaDate || VD.today();
     let cat = 'food', repeat = 'once';
-    const catBtns = [['med', 'medication', 'Medicamento'], ['food', 'restaurant', 'Alimentação'], ['exercise', 'directions_walk', 'Exercício'], ['mind', 'psychology', 'Mente'], ['consulta', 'medical_services', 'Consulta']];
+    const catBtns = [['med', 'medication', 'Medicamento'], ['food', 'nutrition', 'Alimentação'], ['exercise', 'nordic_walking', 'Exercício'], ['mind', 'neurology', 'Mente'], ['consulta', 'stethoscope', 'Consulta']];
     const html = `
       <div class="row between"><h3 class="t-h2">Novo lembrete</h3><button class="iconbtn" data-close aria-label="Fechar">${ic('close')}</button></div>
       <form id="remForm" class="stack-lg" novalidate>

@@ -32,32 +32,32 @@
 }
 
 :root {
-  --surface: #FAF8F3;
+  --surface: #FBF6F2;
   --white: #ffffff;
-  --pebble: #E5E0D8;
-  --text: #1F2933;
-  --text-2: #4B5563;
+  --pebble: #EADFE4;
+  --text: #2B1E2F;
+  --text-2: #5B4A60;
 
-  --primary: #004349;
-  --teal: #0F5C63;
-  --teal-tint: #e4effd;
-  --teal-soft: #edf4ff;
-  --teal-fixed: #aceef6;
-  --container-high: #dfe9f7;
-  --container-highest: #d9e3f1;
+  --primary: #3F1A50;
+  --teal: #6B2F80;
+  --teal-tint: #F4E9F7;
+  --teal-soft: #F9F2FB;
+  --teal-fixed: #ECD5F3;
+  --container-high: #F0E3F3;
+  --container-highest: #E9D9EE;
 
-  --accent: #9e4300;
-  --accent-bright: #C2570C;
-  --accent-soft: #ffdbcb;
-  --accent-container: #fe843b;
+  --accent: #7A5200;
+  --accent-bright: #9A6A00;
+  --accent-soft: #FCEBC2;
+  --accent-container: #F2B53A;
 
-  --green: #006122;
-  --green-deep: #1E7B34;
-  --green-soft: #9bf7a1;
-  --green-bg: #E8F5E9;
+  --green: #2D6A3C;
+  --green-deep: #2F7A4E;
+  --green-soft: #CBEBC9;
+  --green-bg: #EAF4E9;
 
-  --amber-bg: #FEF3C7;
-  --amber-text: #92400E;
+  --amber-bg: #FFE8DC;
+  --amber-text: #9A3412;
   --grey-bg: #F3F4F6;
   --grey-text: #374151;
 
@@ -65,14 +65,14 @@
   --error-soft: #ffdad6;
   --error-text: #93000a;
 
-  --indigo: #5841B5;
-  --indigo-bg: #ebe6fb;
+  --indigo: #1D6B88;
+  --indigo-bg: #DDF0F6;
 
-  --inverse: #27313c;
-  --inverse-text: #e8f2ff;
+  --inverse: #2F2136;
+  --inverse-text: #F7EBF9;
 
-  --shadow-card: 0 4px 16px rgba(31, 41, 51, .06);
-  --shadow-float: 0 12px 32px rgba(31, 41, 51, .14);
+  --shadow-card: 0 4px 16px rgba(43, 30, 47, .06);
+  --shadow-float: 0 12px 32px rgba(43, 30, 47, .14);
 
   --margin: 1.25rem;
   --gap: .75rem;
@@ -295,7 +295,7 @@ textarea.input {
 .input:focus {
   border-color: var(--teal);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(15, 92, 99, .18);
+  box-shadow: 0 0 0 3px rgba(107, 47, 128, .18);
 }
 
 .input.bad {
@@ -337,7 +337,7 @@ textarea.input {
 .auth-brand svg {
   width: 4.5rem;
   height: 4.5rem;
-  filter: drop-shadow(0 6px 14px rgba(15, 92, 99, .25));
+  filter: drop-shadow(0 6px 14px rgba(107, 47, 128, .25));
 }
 
 .pw {
@@ -377,7 +377,7 @@ textarea.input {
   width: 2.1rem;
   height: 2.1rem;
   border-radius: .6rem;
-  border: 2.5px solid #6f797a;
+  border: 2.5px solid #7B6B80;
   background: #fff;
   display: grid;
   place-items: center;
@@ -466,7 +466,7 @@ textarea.input {
   padding: .5rem var(--margin);
   background: var(--amber-bg);
   color: var(--amber-text);
-  border-top: 1.5px solid #f6dc8a;
+  border-top: 1.5px solid #F7D98C;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.3;
@@ -502,7 +502,7 @@ textarea.input {
 
 @media (min-width: 600px) {
   body {
-    background: #ece8df;
+    background: #F0E6EA;
   }
 
   #app {
@@ -514,7 +514,7 @@ textarea.input {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(250, 248, 243, .94);
+  background: rgba(251, 246, 242, .94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 1px 8px rgba(0, 0, 0, .05);
@@ -560,7 +560,7 @@ textarea.input {
 }
 
 .back:active {
-  background: #d1dbe8;
+  background: #E4D6E8;
 }
 
 .header-title {
@@ -598,7 +598,7 @@ textarea.input {
 }
 
 .fontsize button:active {
-  background: #d1dbe8;
+  background: #E4D6E8;
 }
 
 .fontsize button:disabled {
@@ -719,7 +719,7 @@ main.no-nav {
   margin-inline: auto;
   z-index: 30;
   background: var(--white);
-  box-shadow: 0 -4px 16px rgba(31, 41, 51, .08);
+  box-shadow: 0 -4px 16px rgba(43, 30, 47, .08);
   padding-bottom: env(safe-area-inset-bottom, 0);
   border-top: 1.5px solid var(--pebble);
 }
@@ -916,12 +916,12 @@ main.no-nav {
 
 .cat-food {
   background: var(--accent-soft);
-  color: #783100;
+  color: #6B4A00;
 }
 
 .cat-exercise {
   background: var(--green-soft);
-  color: #00531c;
+  color: #235A31;
 }
 
 .cat-mind {
@@ -938,11 +938,11 @@ main.no-nav {
 }
 
 .cat-text-food {
-  color: #B45309;
+  color: #8F6100;
 }
 
 .cat-text-exercise {
-  color: #15803D;
+  color: #2F7A4E;
 }
 
 .cat-text-mind {
@@ -971,19 +971,19 @@ main.no-nav {
 .badge.done {
   background: var(--green-bg);
   color: var(--green-deep);
-  border: 1.5px solid #b7dfbd;
+  border: 1.5px solid #C6E3C5;
 }
 
 .badge.pending {
   background: var(--amber-bg);
   color: var(--amber-text);
-  border: 1.5px solid #f6dc8a;
+  border: 1.5px solid #F7D98C;
 }
 
 .badge.snoozed {
   background: var(--grey-bg);
   color: var(--grey-text);
-  border: 1.5px solid #d6d9de;
+  border: 1.5px solid #DED3E0;
 }
 
 .badge.missed {
@@ -994,8 +994,8 @@ main.no-nav {
 
 .badge.info {
   background: var(--teal-fixed);
-  color: #004f55;
-  border: 1.5px solid #8fd8e1;
+  color: #4B2160;
+  border: 1.5px solid #DDBAE9;
 }
 
 .task-sheet-head {
@@ -1096,12 +1096,12 @@ main.no-nav {
 }
 
 .btn-accent {
-  background: var(--accent-bright);
-  color: #fff;
+  background: var(--accent-container);
+  color: #3A2700;
 }
 
 .btn-accent:active {
-  background: var(--accent);
+  background: #E0A020;
 }
 
 .btn-outline {
@@ -1134,7 +1134,7 @@ main.no-nav {
 
 .btn-peach {
   background: var(--accent-container);
-  color: #4d1d00;
+  color: #4A3300;
 }
 
 .btn-danger {
@@ -1149,7 +1149,7 @@ main.no-nav {
 }
 
 .btn-wa {
-  background: #1f8a3f;
+  background: #3B8A57;
   color: #fff;
 }
 
@@ -1333,7 +1333,7 @@ a.btn {
   height: .6rem;
   border-radius: 50%;
   background: var(--pebble);
-  border: 1.5px solid var(--outline, #6f797a);
+  border: 1.5px solid var(--outline, #7B6B80);
 }
 
 .day .dot.ok {
@@ -1442,7 +1442,7 @@ a.btn {
 
 .hero-img {
   height: 6.5rem;
-  background: linear-gradient(135deg, #aceef6 0%, #ffdbcb 100%);
+  background: linear-gradient(135deg, #ECD5F3 0%, #FCEBC2 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1517,7 +1517,7 @@ textarea.input {
 .input:focus {
   border-color: var(--teal);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(15, 92, 99, .18);
+  box-shadow: 0 0 0 3px rgba(107, 47, 128, .18);
 }
 
 .input.bad {
@@ -1581,7 +1581,7 @@ textarea.input {
   width: 5rem;
   height: 2.75rem;
   border-radius: 9999px;
-  background: var(--outline-variant, #bfc8c9);
+  background: var(--outline-variant, #CFC0D3);
   padding: .2rem;
   display: flex;
   align-items: center;
@@ -1598,7 +1598,7 @@ textarea.input {
   background: #fff;
   display: grid;
   place-items: center;
-  color: #6f797a;
+  color: #7B6B80;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
   transition: transform .2s;
 }
@@ -1657,7 +1657,7 @@ textarea.input {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(31, 41, 51, .5);
+  background: rgba(43, 30, 47, .5);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1796,7 +1796,7 @@ textarea.input {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: rgba(15, 92, 99, .18);
+  background: rgba(107, 47, 128, .18);
   animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;
 }
 
@@ -1884,7 +1884,7 @@ details.faq .answer {
   padding: .1rem .7rem;
   border-radius: 9999px;
   background: var(--green-soft);
-  color: #00531c;
+  color: #235A31;
   font-weight: 700;
   font-size: 1rem;
 }
@@ -3166,5 +3166,276 @@ h4,
   /* Recuperar senha */
   .auth-rec .badge {
     font-size: .875rem;
+  }
+}
+/* ==========================================================================
+   Estilo iPhone (iOS) — só aparência
+   Vidro fosco, cantos contínuos, sombras suaves, controles no padrão iOS.
+   Não altera tamanhos, espaçamentos nem a disposição dos elementos.
+   ========================================================================== */
+:root {
+  --ios-fill: rgba(118, 118, 128, .12);
+  --ios-fill-2: rgba(118, 118, 128, .2);
+  --ios-sep: rgba(60, 60, 67, .14);
+  --ios-glass: rgba(255, 255, 255, .72);
+  --ios-blur: saturate(180%) blur(20px);
+  --ios-ease: cubic-bezier(.32, .72, 0, 1);
+  --shadow-card: 0 1px 2px rgba(43, 30, 47, .04), 0 8px 24px rgba(43, 30, 47, .06);
+  --shadow-float: 0 2px 6px rgba(43, 30, 47, .06), 0 20px 48px rgba(43, 30, 47, .18);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(60rem 30rem at 100% -10%, rgba(242, 181, 58, .10), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 110%, rgba(107, 47, 128, .07), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--teal-fixed);
+  color: var(--primary);
+}
+
+/* títulos grandes e "apertados", como no iOS */
+.t-h1, .t-h2, .t-time, .t-time-m, .header-title, .brand b {
+  letter-spacing: -.02em;
+}
+
+/* ícones com traço mais leve, lembrando o SF Symbols */
+.ms {
+  font-variation-settings: 'wght' 350;
+}
+.ms.fill,
+.nav a[aria-current="page"] .ms {
+  font-variation-settings: 'FILL' 1, 'wght' 400;
+}
+
+/* ---------- Barra do topo e menu: vidro fosco ---------- */
+.header {
+  background: rgba(251, 246, 242, .72);
+  backdrop-filter: var(--ios-blur);
+  -webkit-backdrop-filter: var(--ios-blur);
+  box-shadow: 0 .5px 0 var(--ios-sep);
+}
+
+.nav {
+  background: var(--ios-glass);
+  backdrop-filter: var(--ios-blur);
+  -webkit-backdrop-filter: var(--ios-blur);
+  border-top-color: var(--ios-sep);
+  box-shadow: none;
+}
+
+.nav a {
+  transition: color .2s, background .2s, transform .2s var(--ios-ease);
+}
+
+.nav a:active {
+  transform: scale(.94);
+}
+
+@media (max-width: 899px) {
+  /* tab bar do iPhone: aba ativa só muda de cor, sem "caixa" atrás */
+  .nav a[aria-current="page"] {
+    background: transparent;
+  }
+}
+
+.back,
+.fontsize {
+  background: var(--ios-fill);
+  border-color: transparent;
+}
+
+.back {
+  border-radius: 50%;
+  color: var(--teal);
+}
+
+.fontsize {
+  border-radius: 9999px;
+}
+
+.fontsize button {
+  color: var(--teal);
+}
+
+.fontsize button+button {
+  border-left-color: var(--ios-sep);
+}
+
+.back:active,
+.fontsize button:active {
+  background: var(--ios-fill-2);
+}
+
+.avatar {
+  background: linear-gradient(160deg, #9A55B4 0%, var(--teal) 55%, var(--primary) 100%);
+}
+
+/* ---------- Cartões: cantos contínuos e sombra difusa ---------- */
+.card {
+  border-color: rgba(60, 60, 67, .07);
+  border-radius: 1.5rem;
+}
+
+.card.tint,
+.card.sunk {
+  border-color: transparent;
+}
+
+.card.accent-left::before {
+  border-radius: 0 9999px 9999px 0;
+}
+
+/* ícones em "squircle", com o brilho dos ícones do iPhone */
+.iconchip:not(.round) {
+  border-radius: 28%;
+}
+
+.iconchip {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .05);
+}
+
+.area,
+.task-row,
+.option,
+.day,
+.month-day,
+.chip,
+.pill {
+  transition: transform .2s var(--ios-ease), background .15s;
+}
+
+.area:active,
+.task-row:active,
+.option:active {
+  transform: scale(.98);
+}
+
+/* ---------- Botões: toque com "mola" ---------- */
+.btn {
+  transition: transform .25s var(--ios-ease), background .15s, opacity .15s;
+}
+
+.btn:active {
+  transform: scale(.97);
+  opacity: .88;
+}
+
+.btn-soft,
+.btn-softteal {
+  background: var(--ios-fill);
+}
+
+.btn-soft:active,
+.btn-softteal:active {
+  background: var(--ios-fill-2);
+}
+
+.btn-primary,
+.btn-success,
+.btn-accent,
+.btn-danger {
+  box-shadow: 0 1px 2px rgba(43, 30, 47, .08), 0 4px 12px rgba(43, 30, 47, .10);
+}
+
+/* ---------- Campos de texto ---------- */
+.input,
+select.input,
+textarea.input {
+  border-color: rgba(60, 60, 67, .12);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 4px rgba(107, 47, 128, .14);
+}
+
+/* ---------- Chave liga/desliga igual à do iPhone ---------- */
+.switch {
+  background: #E5E5EA;
+  box-shadow: none;
+  transition: background .25s var(--ios-ease);
+}
+
+.switch .knob {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06);
+  transition: transform .3s var(--ios-ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--green-deep);
+}
+
+.switch[aria-checked="true"] .knob {
+  color: var(--green-deep);
+}
+
+/* ---------- Controle segmentado (tamanho da letra) ---------- */
+.seg {
+  background: var(--ios-fill);
+}
+
+.seg button {
+  transition: background .2s, box-shadow .2s;
+}
+
+.seg button[aria-checked="true"] {
+  background: var(--white);
+  color: var(--primary);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04);
+}
+
+.seg button[aria-checked="true"] small {
+  color: var(--teal);
+}
+
+/* ---------- Folhas (modais), fundo e avisos ---------- */
+.overlay {
+  background: rgba(20, 12, 24, .32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal {
+  border-radius: 1.75rem;
+  animation: rise .35s var(--ios-ease);
+}
+
+.toast {
+  background: rgba(47, 33, 54, .88);
+  backdrop-filter: var(--ios-blur);
+  -webkit-backdrop-filter: var(--ios-blur);
+  border-radius: 1.5rem;
+  animation: pop .35s var(--ios-ease);
+}
+
+.toast.ok {
+  background: rgba(47, 122, 78, .92);
+}
+
+.toast.warn {
+  background: rgba(122, 82, 0, .92);
+}
+
+/* ---------- Pílulas de filtro, dias e FAQ ---------- */
+.pill {
+  background: var(--ios-fill);
+}
+
+details.faq {
+  border-color: rgba(60, 60, 67, .07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .nav a, .area, .task-row, .option, .switch, .switch .knob, .modal, .toast {
+    transition: none;
+    animation: none;
   }
 }

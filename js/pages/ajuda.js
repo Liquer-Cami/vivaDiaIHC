@@ -51,7 +51,7 @@
       html: ` <div class="page">
         <section class="card stack" style="border-color:transparent">
           <div class="row start"><div class="iconchip round" style="background:var(--accent);color:#fff">${ic('volume_up')}</div>
-            <div><h3 class="t-h3" style="color:#341100">Prefere ouvir as instruções?</h3><p class="t-md" style="color:#783100">Toque abaixo e o assistente lê as orientações desta tela em voz alta.</p></div></div>
+            <div><h3 class="t-h3" style="color:#3A2700">Prefere ouvir as instruções?</h3><p class="t-md" style="color:#6B4A00">Toque abaixo e o assistente lê as orientações desta tela em voz alta.</p></div></div>
           <button class="btn btn-accent" id="audioBtn" data-act="audio">${ic(speaking ? 'stop_circle' : 'play_circle', { size: 1.75 })}<span id="audioLabel">${speaking ? 'Parar áudio' : 'Ouvir instruções por voz'}</span></button>
         </section>
         <div class="stack-xs"><div class="row" style="gap:.5rem">${ic('health_and_safety', { fill: true, size: 2, cls: 'c-primary' })}<h1 class="t-h1 c-primary">Central de Ajuda e Apoio</h1></div>

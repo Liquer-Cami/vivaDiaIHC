@@ -85,7 +85,7 @@
             <div class="row between"><span class="t-small c-green" id="lbl-bigAlert"></span></div>
             <button class="btn btn-softteal" data-act="testReminder">${ic('visibility')}<span>Ver como é o aviso</span></button></div>
 
-          <div class="card stack"><div class="row start pref-row"><div class="iconchip" style="background:var(--accent-soft);color:#341100">${ic('volume_up', { fill: true, size: 1.75 })}</div>
+          <div class="card stack"><div class="row start pref-row"><div class="iconchip" style="background:var(--accent-soft);color:#3A2700">${ic('volume_up', { fill: true, size: 1.75 })}</div>
             <div class="grow"><h3 class="t-h3">Som forte e repetido</h3><p class="t-md muted">Toca um som alto e claro que repete até você responder ou adiar.</p></div>${toggle('loudSound', 'Som forte e repetido')}</div>
             <div class="row between"><span class="t-small c-green" id="lbl-loudSound"></span>
               <button class="btn sm btn-softteal" style="width:auto" data-act="testSound">${ic('play_circle')}<span>Ouvir teste</span></button></div></div>
@@ -98,7 +98,7 @@
           <div class="card stack"><div class="seg" role="radiogroup" aria-label="Tamanho do texto">
             ${S.FONT_STEPS.map((k) => `<button role="radio" aria-checked="${cur().fontSize === k}" data-act="pickFont" data-size="${k}"><span style="font-size:${FONT_LABELS[k][2]}">${FONT_LABELS[k][0]}</span><small>${FONT_LABELS[k][1]}</small></button>`).join('')}</div>
             <div class="card tint flat stack-xs"><span class="t-small c-teal row" style="gap:.3rem">${ic('visibility', { size: 1.25 })}Prévia de como ficará o texto:</span>
-              <div class="row" style="background:#fff;padding:.7rem;border-radius:1rem"><div class="iconchip sm round" style="background:var(--accent-soft);color:#341100">${ic('medication')}</div><p id="fontPreview" style="font-size:${PREVIEW[cur().fontSize]};line-height:1.3">Tomar medicamento de pressão às 14:00</p></div></div></div>
+              <div class="row" style="background:#fff;padding:.7rem;border-radius:1rem"><div class="iconchip sm round" style="background:var(--accent-soft);color:#3A2700">${ic('medication')}</div><p id="fontPreview" style="font-size:${PREVIEW[cur().fontSize]};line-height:1.3">Tomar medicamento de pressão às 14:00</p></div></div></div>
         </section>
 
         <p class="t-md muted center row" style="justify-content:center;gap:.4rem" role="note">${ic('lock', { cls: 'c-green', size: 1.25 })}Tudo é salvo na hora, neste aparelho.</p>

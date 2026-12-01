@@ -2,7 +2,7 @@
 (function (VD) {
   const { ic, esc, $ } = VD;
 
-  const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F5C63"/><circle cx="32" cy="34" r="11" fill="#FE843B"/><g stroke="#FAF8F3" stroke-width="4" stroke-linecap="round"><path d="M32 10v7M12 34h7M45 34h7M18 20l5 5M46 20l-5 5"/></g></svg>`;
+  const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#6B2F80"/><circle cx="32" cy="29" r="10" fill="#F2B53A"/><g stroke="#FBF6F2" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M32 8v6M13 29h6M45 29h6M19 16l4 4M45 16l-4 4"/><path d="M12 47c7-5 13-5 20 0s13 5 20 0"/></g></svg>`;
   const fontBar = `<div class="auth-top"><div class="fontsize" role="group" aria-label="Ajustar tamanho do texto"><button data-act="fontMinus" aria-label="Diminuir letras">A-</button><button data-act="fontPlus" aria-label="Aumentar letras">A+</button></div></div>`;
   const brand = (sub) => `<div class="auth-brand">${LOGO}<h1 class="t-h1 c-primary">VivaDia</h1><p class="t-lg muted">${sub}</p></div>`;
 

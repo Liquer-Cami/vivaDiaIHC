@@ -28,7 +28,7 @@
       back: true,
       html: `<div class="page">
         <div class="stack-xs">
-          <span class="pill-info" style="align-self:flex-start;background:var(--teal-fixed);color:var(--primary)">${ic('psychology', { fill: true })}<span class="upper">Estímulo cognitivo</span></span>
+          <span class="pill-info" style="align-self:flex-start;background:var(--teal-fixed);color:var(--primary)">${ic('neurology', { fill: true })}<span class="upper">Estímulo cognitivo</span></span>
           <h1 class="t-h1 c-primary">Atividades Mentais</h1>
           <p class="t-md muted">Exercícios divertidos para manter a mente ativa e afiada todos os dias.</p>
         </div>
@@ -42,7 +42,7 @@
         <section class="stack" aria-labelledby="cats"><div class="section-head"><h2 class="t-h3" id="cats">Escolha por categoria</h2><span class="t-small c-teal">${VD.ACTIVITIES.length} opções</span></div>
           <div class="mental-cols">${VD.ACTIVITIES.map(card).join('')}</div></section>
         <aside class="card tint stack">
-          <div class="row start"><div class="iconchip round" style="background:var(--green-soft);color:#004716">${ic('favorite', { fill: true, size: 1.75 })}</div>
+          <div class="row start"><div class="iconchip round" style="background:var(--green-soft);color:#1E4A29">${ic('favorite', { fill: true, size: 1.75 })}</div>
             <div><h4 class="t-h3">Cuidado diário</h4><p class="t-md muted">Treinar a mente por apenas 5 a 10 minutos ao dia estimula a memória e o bem-estar. ${played ? `Hoje você já jogou ${played} vez${played > 1 ? 'es' : ''}!` : ''}</p></div></div>
           <div class="row" style="background:#fff;padding:.75rem;border-radius:1rem">${ic('family_restroom', { cls: 'c-teal' })}<p class="t-md">Seu progresso é salvo e compartilhado com <b class="c-teal">${esc(cg)}</b>.</p></div>
         </aside>
@@ -93,7 +93,7 @@
         const cards = VD.shuffle([...VD.MEMORY_EMOJIS, ...VD.MEMORY_EMOJIS]);
         const grid = $('#m-grid', root);
         let first = null, lock = false, pairs = 0, moves = 0;
-        grid.innerHTML = cards.map((e, i) => `<button class="mem-card" data-i="${i}" aria-label="Carta ${i + 1} virada para baixo">${ic('help', { fill: true })}</button>`).join('');
+        grid.innerHTML = cards.map((e, i) => `<button class="mem-card" data-i="${i}" aria-label="Carta ${i + 1} virada para baixo">${ic('local_florist', { fill: true })}</button>`).join('');
         grid.addEventListener('click', (ev) => {
           const b = ev.target.closest('.mem-card');
           if (!b || lock || b.classList.contains('up') || b.classList.contains('matched')) return;
@@ -109,7 +109,7 @@
             if (pairs === 6) setTimeout(() => finishGame('memoria', Math.max(40, Math.round(100 - (moves - 6) * 6)), `Você achou todos os pares em ${moves} jogadas.`), 500);
           } else {
             lock = true;
-            setTimeout(() => { [a, c].forEach((x) => { x.classList.remove('up'); x.innerHTML = ic('help', { fill: true }); x.setAttribute('aria-label', `Carta ${+x.dataset.i + 1} virada para baixo`); }); first = null; lock = false; }, 900);
+            setTimeout(() => { [a, c].forEach((x) => { x.classList.remove('up'); x.innerHTML = ic('local_florist', { fill: true }); x.setAttribute('aria-label', `Carta ${+x.dataset.i + 1} virada para baixo`); }); first = null; lock = false; }, 900);
           }
         });
       },

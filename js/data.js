@@ -5,10 +5,10 @@ window.VD = window.VD || {};
   /** Categorias de tarefa: ícone, rótulo e grupo do filtro da agenda */
   VD.CATEGORIES = {
     med:      { label: 'Medicamento',     icon: 'medication',      group: 'med' },
-    consulta: { label: 'Consulta médica', icon: 'medical_services', group: 'med' },
-    food:     { label: 'Alimentação',     icon: 'restaurant',      group: 'food' },
-    exercise: { label: 'Exercício',       icon: 'directions_walk', group: 'exercise' },
-    mind:     { label: 'Atividade Mental', icon: 'psychology',     group: 'mind' },
+    consulta: { label: 'Consulta médica', icon: 'stethoscope', group: 'med' },
+    food:     { label: 'Alimentação',     icon: 'nutrition',      group: 'food' },
+    exercise: { label: 'Exercício',       icon: 'nordic_walking', group: 'exercise' },
+    mind:     { label: 'Atividade Mental', icon: 'neurology',     group: 'mind' },
   };
 
   VD.USER = { name: 'Helena' };
@@ -61,13 +61,13 @@ window.VD = window.VD || {};
 
   /* ---------- Atividades mentais ---------- */
   VD.ACTIVITIES = [
-    { id: 'memoria', title: 'Jogo de memória', cat: 'Memória', icon: 'style', desc: 'Guarde imagens e encontre os pares no seu ritmo, exercitando o foco.', cta: 'Jogar Memória', strip: '🍎 🍌 🍇', minutes: 5 },
-    { id: 'atencao', title: 'Atenção e Foco', cat: 'Atenção', icon: 'travel_explore', desc: 'Ache as 3 diferenças entre os dois jardins.', cta: 'Explorar Atenção', strip: '🌻 🌷 🦋', minutes: 5 },
-    { id: 'palavras', title: 'Palavras', cat: 'Palavras', icon: 'spellcheck', desc: 'Caça-palavras fácil com letras grandes e temas do dia a dia.', cta: 'Explorar Palavras', strip: 'F L O R', minutes: 5 },
-    { id: 'raciocinio', title: 'Raciocínio', cat: 'Raciocínio', icon: 'extension', desc: 'Sequências lógicas e charadas divertidas do cotidiano.', cta: 'Explorar Raciocínio', strip: '2 · 4 · 6 · ?', minutes: 5 },
+    { id: 'memoria', title: 'Jogo de memória', cat: 'Memória', icon: 'playing_cards', desc: 'Guarde imagens e encontre os pares no seu ritmo, exercitando o foco.', cta: 'Jogar Memória', strip: '🍓 🥝 🫐', minutes: 5 },
+    { id: 'atencao', title: 'Atenção e Foco', cat: 'Atenção', icon: 'center_focus_strong', desc: 'Ache as 3 diferenças entre os dois jardins.', cta: 'Explorar Atenção', strip: '🌸 🍀 🐞', minutes: 5 },
+    { id: 'palavras', title: 'Palavras', cat: 'Palavras', icon: 'match_word', desc: 'Caça-palavras fácil com letras grandes e temas do dia a dia.', cta: 'Explorar Palavras', strip: 'C H Á', minutes: 5 },
+    { id: 'raciocinio', title: 'Raciocínio', cat: 'Raciocínio', icon: 'emoji_objects', desc: 'Sequências lógicas e charadas divertidas do cotidiano.', cta: 'Explorar Raciocínio', strip: '3 · 6 · 9 · ?', minutes: 5 },
   ];
 
-  VD.MEMORY_EMOJIS = ['🍎', '🍌', '🍇', '🍊', '🌻', '🌷'];
+  VD.MEMORY_EMOJIS = ['🍓', '🥝', '🫐', '🍑', '🌸', '🍀'];
   VD.ATTENTION_POOL = ['🌻', '🌷', '🌼', '🌳', '🦋', '🐝', '🍄', '🌿'];
   VD.WORDSEARCH = {
     size: 6,

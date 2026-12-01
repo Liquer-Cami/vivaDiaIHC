@@ -54,7 +54,7 @@
     }).join('');
 
     const areas = [
-      ['mental', 'psychology', 'Atividades Mentais', 'cat-mind', '/mental'],
+      ['mental', 'neurology', 'Atividades Mentais', 'cat-mind', '/mental'],
     ].map(([id, icon, label, cls, route]) => `<button class="area" data-act="area" data-id="${id}" ${route ? `data-route="${route}"` : ''}>
         <div class="iconchip ${cls}">${ic(icon, { fill: true })}</div><span>${label}</span></button>`).join('');
 
