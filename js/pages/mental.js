@@ -25,7 +25,6 @@
     return {
       tab: 'mental',
       title: 'Atividades Mentais',
-      back: true,
       html: `<div class="page">
         <div class="stack-xs">
           <span class="pill-info" style="align-self:flex-start;background:var(--teal-fixed);color:var(--primary)">${ic('neurology', { fill: true })}<span class="upper">Estímulo cognitivo</span></span>

@@ -929,6 +929,11 @@ main.no-nav {
   color: var(--indigo);
 }
 
+.cat-mind {
+  background: var(--indigo-bg);
+  color: var(--indigo);
+}
+
 .cat-text-med {
   color: var(--teal);
 }
